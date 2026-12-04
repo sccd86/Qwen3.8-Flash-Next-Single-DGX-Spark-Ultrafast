@@ -1,0 +1,16 @@
+{
+  "period_3": {
+    "out_tokens": 72,
+    "token": 248046
+  },
+  "period_30": {
+    "out_tokens": 160,
+    "token": 248046
+  },
+  "open_from_prefill": {
+    "tokens_preserved": 2402
+  },
+  "open_in_speculative_round": {
+    "tokens_preserved": 2403
+  }
+}

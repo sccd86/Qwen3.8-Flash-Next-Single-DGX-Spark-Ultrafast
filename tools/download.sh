@@ -7,6 +7,9 @@
 # and checks its SHA-256.
 set -euo pipefail
 
+# Hibana's fetch progress prints to stdout; a pipe would block-buffer it until this one-shot service exits.
+export PYTHONUNBUFFERED=1 PYTHONIOENCODING=UTF-8
+
 proposer=${PROPOSER:-mtp}
 case $proposer in
   mtp | dflash2) ;;

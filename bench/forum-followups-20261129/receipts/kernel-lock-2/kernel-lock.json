@@ -1,0 +1,24 @@
+{
+  "image": "hibana-flashnext-vision:d474b74d-v12",
+  "memory_floor_kib": 12582912,
+  "minimum_available_kib": 15996076,
+  "extension": "hibana_hyper_mix_v2_f5a859730c85a850",
+  "compilers_observed": [
+    "cc1plus",
+    "nvcc"
+  ],
+  "compilers_held": [
+    "cc1plus",
+    "nvcc"
+  ],
+  "live_lock_preserved": true,
+  "abandoned_baton_inode": 30018202,
+  "interrupted_exit_code": 137,
+  "restart_http": 200,
+  "restart_text_returned": true,
+  "log_lines": [
+    "torch extension hibana_hyper_mix_v2_f5a859730c85a850: checking build cache",
+    "torch extension hibana_hyper_mix_v2_f5a859730c85a850: removed abandoned lock"
+  ],
+  "rebuilt_library": true
+}

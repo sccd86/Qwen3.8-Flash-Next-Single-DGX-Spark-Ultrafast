@@ -1,0 +1,13 @@
+{
+  "verified_at_eastern": "2026-11-30T03:12:30-05:00",
+  "image": "hibana-flashnext-vision:d474b74d-v7",
+  "compose_files": [
+    "/home/plogan/experiments/hibana-flashnext-fast/compose.yaml",
+    "/home/plogan/experiments/hibana-flashnext-fast/vision-enabled.yml"
+  ],
+  "http": 200,
+  "text_returned": true,
+  "lab_idle": true,
+  "gpu_lock_was_free": true,
+  "minimum_available_kib": 15695808
+}

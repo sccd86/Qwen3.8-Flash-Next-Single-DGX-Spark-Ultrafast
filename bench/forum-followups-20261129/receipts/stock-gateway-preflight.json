@@ -1,0 +1,12 @@
+{
+  "date_eastern": "2026-11-29",
+  "image": "hibana-flashnext-vision:d474b74d-v7",
+  "gateway": "llama-swap",
+  "model": "qwen3.8-flash-next-hibana-fast",
+  "http": 200,
+  "text_returned": true,
+  "minimum_available_kib": 15716480,
+  "memory_floor_kib": 12582912,
+  "temperature": 0,
+  "thinking": false
+}

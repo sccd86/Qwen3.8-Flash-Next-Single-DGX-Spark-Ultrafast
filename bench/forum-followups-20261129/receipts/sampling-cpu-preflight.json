@@ -1,0 +1,8 @@
+{
+  "source": "v12 patched Hibana API validation and pinned SamplingParams dataclass",
+  "method": "CPU execution of the validation source and sampler dataclass without GPU or HTTP",
+  "startup_setting_cases": 4,
+  "invalid_startup_setting_cases": 4,
+  "request_precedence_cases": 7,
+  "passed": true
+}

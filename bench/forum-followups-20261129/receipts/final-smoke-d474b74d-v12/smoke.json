@@ -1,0 +1,25 @@
+{
+  "image_id": "sha256:18c8e499c764a747084d0b2a4f86a93b2ce978efca228b0ffd960fa6354b394c",
+  "tools_check_sha256": "cb3fbfb0aacb728c2821a6be4b2f26a63cbd330dfc8cf17624831baae6c2d7eb",
+  "tools_check_log_sha256": "a8cbe67872fed9f66905519287c542d6e947f881d02676abc5d3ae60e6dab5e8",
+  "tools_check_exit": 0,
+  "tools_check_results": {
+    "model listed": "ok",
+    "alias": "ok",
+    "thinking off": "ok",
+    "thinking on": "ok",
+    "tool call": "ok",
+    "tool round trip": "ok",
+    "streaming": "ok",
+    "dutch": "ok",
+    "image input": "ok",
+    "serving": "skip",
+    "speed": "ok",
+    "image speed": "ok"
+  },
+  "smoke": {
+    "text": true,
+    "image": true,
+    "tool_call": true
+  }
+}

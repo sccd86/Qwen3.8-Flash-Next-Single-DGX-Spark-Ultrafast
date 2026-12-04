@@ -1,0 +1,34 @@
+{
+  "label": "cand-v20-c8",
+  "median_tok_s": 297.7,
+  "runs": [
+    285.4,
+    297.7,
+    309.1
+  ],
+  "all_ok": true,
+  "log_errors": [],
+  "rounds": [
+    {
+      "round": 1,
+      "ok": true,
+      "total_tok_s": 285.4,
+      "total_tokens": 2479,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "ok": true,
+      "total_tok_s": 297.7,
+      "total_tokens": 2517,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "ok": true,
+      "total_tok_s": 309.1,
+      "total_tokens": 2517,
+      "errors": []
+    }
+  ]
+}

@@ -3,13 +3,15 @@
 Serve Qwen3.8-Flash-Next (125B MoE, RadixArk NVFP4 checkpoint, 135 GB, plus Hibana's calibrated 3-bit copies, 51 GB)
 with image input on one DGX Spark with [Hibana](https://github.com/sharar-project/hibana) via Docker Compose. Based on
 [dedene/Hibana-Qwen3.8-Flash-Next-DGX-Spark](https://github.com/dedene/Hibana-Qwen3.8-Flash-Next-DGX-Spark) (6948e9b);
-this recipe adds patches 0002 and 0003 (image input), patch 0004 (v1.1.0 speed and repetition stack), patch 0005 (target-guided long-context draft attention), and ships
+this recipe adds patches 0002 and 0003 (image input), patch 0004 (v1.1.0 speed and repetition stack), patch 0005 (target-guided long-context draft attention), patch 0006 (`</think>` quoting fix), patches 0007-0009 (sampling defaults, guard and tool-call protection, stale kernel lock recovery) and patch 0010 (per-request JSON logs), and ships
 Hibana's `fast` profile with `TUNING=v1.1` as the default.
 
 ## Layout
 
 - `compose.yaml`: `download` (one-shot, Hibana's own pinned fetch) -> `hibana` (the server on :8888). Both use the
-  image built from `Dockerfile`.
+  image built from `Dockerfile`. Both set `PYTHONUNBUFFERED` and `PYTHONIOENCODING` so startup and download lines reach
+  `docker compose logs` as they are written; `tools/serve.sh` and `tools/download.sh` export the same for runs outside
+  Compose. Patch 0010 adds one JSON line per HTTP request on stdout, controlled by `LOG_REQUESTS` and `LOG_IGNORE`.
 - `tools/download.sh`: runs Hibana's `preflight.ensure_snapshots` + `ensure_w3` for the `fast` profile, so every profile
   can start without a new download, then (TUNING=v1.1) the distilled draft head from `DRAFT_HEAD_REPO`, SHA-256
   checked, into `DATA_DIR/w3-checkpoints`. `exit 0` last.
@@ -38,7 +40,7 @@ Hibana's `fast` profile with `TUNING=v1.1` as the default.
 ```bash
 docker compose config --quiet
 shellcheck tools/*.sh
-python3 -m py_compile tools/*.py
+python3 -m py_compile tools/*.py patches/test_*.py
 docker compose up -d --wait      # on the Spark, with :8888 free
 tools/check.py                   # all ok, including "image input"
 ```
@@ -46,10 +48,10 @@ tools/check.py                   # all ok, including "image input"
 ## Pins
 
 - Hibana `d474b74d5a892b2cd1cc8fc50cb17946e2a539bb` (tag v0.1.0, 2026-11-13). Its `uv.lock` pins the Python stack
-  (torch 2.13.0+cu130, flashinfer 0.6.17, triton 3.7.1, b12x 1.5.0). Patches 0002-0005 apply to this commit only, in order.
+  (torch 2.13.0+cu130, flashinfer 0.6.17, triton 3.7.1, b12x 1.5.0). Patches 0001-0010 apply to this commit only, in order.
 - Base image `nvidia/cuda:13.0.0-devel-ubuntu24.04@sha256:1e8ac7a54c184a1af8ef2167f28fa98281892a835c981ebcddb1fad04bdd452d`,
   uv `ghcr.io/astral-sh/uv:0.13.6@sha256:af22a52f5eafef3d78e551599d405c02df61919d18028f0cea8eda93bc9986d0`.
-- Image tag `hibana-flashnext-vision:d474b74d-v7`: bump `-vN` with every Dockerfile or patch change.
+- Image tag `hibana-flashnext-vision:d474b74d-v13`: bump `-vN` with every Dockerfile or patch change.
 - Weights, pinned in Hibana's source (`hibana/model/flashnext/config.py`), not here:
   `RadixArk/Qwen3.8-Flash-Next-NVFP4@7b719225242aacd3dbd3f9407468c2ee9a9d2594` (includes the vision tower weights),
   `yemara/Qwen3.8-Flash-Next-NVFP4-sharar-w3-qad@5c4c62a62853caebea8cedda7fbed952efa1effe`,
@@ -69,11 +71,13 @@ tools/check.py                   # all ok, including "image input"
   Verification uses the full vocabulary. Hibana leaves it off because it lowers draft acceptance on non-English text,
   and it is not supported across two Sparks.
 - Images: inline only (OpenAI `image_url` with a base64 `data:` URL, or an Anthropic base64 `image` block); the server
-  fetches no URLs. At most 32 MiB encoded and 100 images per request. Each is resized to between 65,536 and 1,048,576
-  pixels (Qwen's smart_resize). No video. One Spark only. The vision tower adds 0.84 GiB of weights.
+  fetches no URLs. At most 32 MiB encoded and 100 images per request. Each is resized to between 65,536 and 4,194,304
+  pixels by default (Qwen's smart_resize). `VISION_MAX_PIXELS` controls the upper limit and vision workspace. No video.
+  One Spark only. The vision tower adds 0.84 GiB of weights.
 - Thinking is on unless a request sends `chat_template_kwargs.enable_thinking: false`. Reasoning comes back in
   `reasoning_content`. Any `model` id is accepted. No API key check.
-- Omitted `temperature` is 1.0 with top_p 0.95, top_k 20 (the generation config).
+- Omitted chat `temperature` is 1.0 with top_p 0.95 and top_k 20 unless configured. Patch 0007 supports optional
+  `DEFAULT_TEMPERATURE` and `DEFAULT_TOP_P` without changing explicit request values.
 
 ## Constraints
 

@@ -1,0 +1,11 @@
+{
+  "classification": "process discovery failed before interruption",
+  "legacy_compile_exit_code": 0,
+  "built_extension": [
+    "hibana_hyper_mix_v2_f5a859730c85a850.so"
+  ],
+  "rejected_process_format": "-eo comm",
+  "docker_error": "Error response from daemon: Couldn't find PID field in ps output",
+  "working_process_format": "-eo pid,comm",
+  "working_format_verified_on": "forum-copy-guard-baseline"
+}

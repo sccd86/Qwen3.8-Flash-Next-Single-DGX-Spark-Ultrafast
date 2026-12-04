@@ -1,0 +1,12 @@
+{
+  "image": "hibana-flashnext-vision:forum-v1.0.0",
+  "settings": {
+    "PROFILE": "throughput",
+    "PARALLEL": "8",
+    "HIBANA_DRAFT_VOCAB": "0"
+  },
+  "memory_floor_kib": 12582912,
+  "exit_code": 0,
+  "minimum_available_kib": 15746424,
+  "mem_total_kib": 129168420
+}

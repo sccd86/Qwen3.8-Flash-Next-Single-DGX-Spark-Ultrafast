@@ -1,0 +1,14 @@
+{
+  "1mp": {
+    "kv_pages": 1525409,
+    "kv_gib": 26.19,
+    "state_slots": 125,
+    "state_gib": 5.7
+  },
+  "4mp": {
+    "kv_pages": 1456230,
+    "kv_gib": 25.0,
+    "state_slots": 119,
+    "state_gib": 5.42
+  }
+}

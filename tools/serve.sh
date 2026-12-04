@@ -3,6 +3,10 @@
 # appended. The download service already fetched the pinned files, so this serve never downloads (--no-fetch).
 set -euo pipefail
 
+# `docker compose logs` reads a pipe, so Python would block-buffer Hibana's startup lines. Unbuffered output makes
+# them appear as they are written, including when this script is run outside Compose.
+export PYTHONUNBUFFERED=1 PYTHONIOENCODING=UTF-8
+
 profile=${PROFILE:-fast}
 case $profile in
   exact | fast | throughput) ;;
@@ -19,6 +23,12 @@ case ${SSD:-on} in
   *) echo "SSD must be on or off (got $SSD)" >&2; exit 2 ;;
 esac
 export HIBANA_HOST_FLOOR_GIB=${HOST_FLOOR_GIB:-12}
+export HIBANA_VISION_MAX_PIXELS=${HIBANA_VISION_MAX_PIXELS:-${VISION_MAX_PIXELS:-4194304}}
+export HIBANA_DEFAULT_TEMPERATURE=${HIBANA_DEFAULT_TEMPERATURE:-${DEFAULT_TEMPERATURE:-}}
+export HIBANA_DEFAULT_TOP_P=${HIBANA_DEFAULT_TOP_P:-${DEFAULT_TOP_P:-}}
+for name in "${!HIBANA_TG_@}" HIBANA_THINK_GUARD; do
+  [[ -n ${!name:-} ]] || unset "$name"
+done
 
 # TUNING=v1.1 (default, PROFILE=fast only): the distilled MTP draft head, the repetition guard with its late </think>
 # ramp, and the GB10 kernel and routing settings from patch 0004, with lightly relaxed speculative acceptance (Hibana's
@@ -27,8 +37,8 @@ export HIBANA_HOST_FLOOR_GIB=${HOST_FLOOR_GIB:-12}
 # Hibana's own `fast` settings, the v1.0.0 behavior. Values already set in the environment win.
 tuning=${TUNING:-v1.1}
 case $tuning in
-  v1.1) accept=(HIBANA_ACCEPT_DEFAULT=3:2.0 HIBANA_ACCEPT_SOFT=0.35) ;;
-  v1.1-exact) accept=(HIBANA_ACCEPT_DEFAULT=exact HIBANA_ACCEPT_SOFT=0.0) ;;
+  v1.1) accept=(HIBANA_ACCEPT_DEFAULT=3:2.0 HIBANA_ACCEPT_SOFT=0.35 HIBANA_ACCEPT_SOFT_GATE=3:2.0) ;;
+  v1.1-exact) accept=(HIBANA_ACCEPT_DEFAULT=exact HIBANA_ACCEPT_SOFT=0.0 HIBANA_ACCEPT_SOFT_GATE=off) ;;
   stock) ;;
   *) echo "TUNING must be v1.1, v1.1-exact or stock (got $tuning)" >&2; exit 2 ;;
 esac
@@ -39,7 +49,7 @@ if [[ $profile == fast && $tuning == v1.1* ]]; then
   done
   v11=(
     # Speculation: acceptance rule for this TUNING, the distilled draft head, a measured draft-step cost.
-    "${accept[@]}" HIBANA_SPEC_STEP_COST=0.055 HIBANA_VISION_SPEC=1
+    "${accept[@]}" HIBANA_SPEC_STEP_COST=0.045 HIBANA_VISION_SPEC=1
     HIBANA_MTP_QSA_GUIDE=1 HIBANA_QSA_GUIDE_LAYER=43
     HIBANA_MTP_QSA_GUIDE_LOCAL=14336 HIBANA_MTP_QSA_GUIDE_WIDTH=2048 HIBANA_MTP_QSA_GUIDE_MIN_CONTEXT=65536
     HIBANA_MTP_WEIGHTS=$head_dir/mtp-t35-overlap-body.pt HIBANA_MTP_W3_EXPERTS=1
@@ -78,5 +88,5 @@ args=(
 
 echo "serve: profile $profile, tuning $tuning, proposer $proposer, spec ${SPEC:-profile}, batch ${PARALLEL:-profile}," \
   "context ${CONTEXT:-262144}, SSD tier ${SSD:-on}, host floor ${HIBANA_HOST_FLOOR_GIB} GiB," \
-  "vision ${HIBANA_VISION:-0}, draft vocab ${HIBANA_DRAFT_VOCAB:-0}"
+  "vision ${HIBANA_VISION:-0}, image cap ${HIBANA_VISION_MAX_PIXELS} pixels, draft vocab ${HIBANA_DRAFT_VOCAB:-0}"
 exec hibana serve "${args[@]}" "$@"

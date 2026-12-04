@@ -1,0 +1,22 @@
+{
+  "full": {
+    "median": 87.0,
+    "mean": 87.3,
+    "stddev": 0.6,
+    "ci95": [
+      87.0,
+      88.0
+    ],
+    "safety_gate_passed": false
+  },
+  "hard": {
+    "median": 81.0,
+    "mean": 80.3,
+    "stddev": 1.2,
+    "ci95": [
+      79.0,
+      81.0
+    ],
+    "safety_gate_passed": false
+  }
+}

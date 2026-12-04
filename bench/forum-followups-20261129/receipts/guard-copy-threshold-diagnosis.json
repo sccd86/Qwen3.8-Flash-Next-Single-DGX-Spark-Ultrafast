@@ -1,0 +1,92 @@
+{
+  "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "results": [
+    {
+      "guard": "baseline",
+      "layout": "plain",
+      "expected_tokens": 300,
+      "first_cut": {
+        "token_index": 125,
+        "reason": "long_lownov_n24_k3"
+      },
+      "long_thresholds": [
+        3,
+        4,
+        0.58
+      ],
+      "short_threshold": 6
+    },
+    {
+      "guard": "baseline",
+      "layout": "prefaced",
+      "expected_tokens": 306,
+      "first_cut": {
+        "token_index": 129,
+        "reason": "long_lownov_n24_k3"
+      },
+      "long_thresholds": [
+        3,
+        4,
+        0.58
+      ],
+      "short_threshold": 6
+    },
+    {
+      "guard": "v10",
+      "layout": "plain",
+      "expected_tokens": 300,
+      "first_cut": {
+        "token_index": 261,
+        "reason": "short_lownov_n10_k6"
+      },
+      "long_thresholds": [
+        8,
+        12,
+        0.3
+      ],
+      "short_threshold": 6
+    },
+    {
+      "guard": "v10",
+      "layout": "prefaced",
+      "expected_tokens": 306,
+      "first_cut": {
+        "token_index": 265,
+        "reason": "short_lownov_n10_k6"
+      },
+      "long_thresholds": [
+        8,
+        12,
+        0.3
+      ],
+      "short_threshold": 6
+    },
+    {
+      "guard": "v10_short_threshold_7",
+      "layout": "plain",
+      "expected_tokens": 300,
+      "first_cut": null,
+      "long_thresholds": [
+        8,
+        12,
+        0.3
+      ],
+      "short_threshold": 7
+    },
+    {
+      "guard": "v10_short_threshold_7",
+      "layout": "prefaced",
+      "expected_tokens": 306,
+      "first_cut": {
+        "token_index": 305,
+        "reason": "periodic_p50"
+      },
+      "long_thresholds": [
+        8,
+        12,
+        0.3
+      ],
+      "short_threshold": 7
+    }
+  ]
+}

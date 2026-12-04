@@ -1,0 +1,178 @@
+[
+  {
+    "case": "first_no_temperature_retry",
+    "http": 200,
+    "expected": [
+      1.0,
+      0.95
+    ],
+    "observed": [
+      [
+        1.0,
+        0.95
+      ]
+    ],
+    "completion_tokens": 100,
+    "speculative_rounds": 30
+  },
+  {
+    "case": "repeat_no_temperature_retry",
+    "http": 200,
+    "expected": [
+      1.0,
+      0.95
+    ],
+    "observed": [
+      [
+        1.0,
+        0.95
+      ]
+    ],
+    "completion_tokens": 100,
+    "speculative_rounds": 31
+  },
+  {
+    "case": "chat_omitted",
+    "http": 200,
+    "expected": [
+      1.0,
+      0.95
+    ],
+    "observed": [
+      [
+        1.0,
+        0.95
+      ]
+    ],
+    "completion_tokens": 3,
+    "speculative_rounds": 1
+  },
+  {
+    "case": "chat_explicit",
+    "http": 200,
+    "expected": [
+      0,
+      1
+    ],
+    "observed": [
+      [
+        0,
+        1
+      ]
+    ],
+    "completion_tokens": 3,
+    "speculative_rounds": 1
+  },
+  {
+    "case": "chat_temperature_only",
+    "http": 200,
+    "expected": [
+      0,
+      0.95
+    ],
+    "observed": [
+      [
+        0,
+        0.95
+      ]
+    ],
+    "completion_tokens": 3,
+    "speculative_rounds": 1
+  },
+  {
+    "case": "chat_top_p_only",
+    "http": 200,
+    "expected": [
+      1.0,
+      0.79
+    ],
+    "observed": [
+      [
+        1.0,
+        0.79
+      ]
+    ],
+    "completion_tokens": 3,
+    "speculative_rounds": 1
+  },
+  {
+    "case": "chat_nested",
+    "http": 200,
+    "expected": [
+      0,
+      0.66
+    ],
+    "observed": [
+      [
+        0,
+        0.66
+      ]
+    ],
+    "completion_tokens": 3,
+    "speculative_rounds": 1
+  },
+  {
+    "case": "messages_omitted",
+    "http": 200,
+    "expected": [
+      1.0,
+      0.95
+    ],
+    "observed": [
+      [
+        1.0,
+        0.95
+      ]
+    ],
+    "completion_tokens": 32,
+    "speculative_rounds": 11
+  },
+  {
+    "case": "messages_explicit",
+    "http": 200,
+    "expected": [
+      0,
+      0.79
+    ],
+    "observed": [
+      [
+        0,
+        0.79
+      ]
+    ],
+    "completion_tokens": 32,
+    "speculative_rounds": 4
+  },
+  {
+    "case": "messages_temperature_only",
+    "http": 200,
+    "expected": [
+      0,
+      0.95
+    ],
+    "observed": [
+      [
+        0,
+        0.95
+      ]
+    ],
+    "completion_tokens": 32,
+    "speculative_rounds": 4
+  },
+  {
+    "case": "messages_top_p_only",
+    "http": 200,
+    "expected": [
+      1.0,
+      0.79
+    ],
+    "observed": [
+      [
+        1.0,
+        0.79
+      ]
+    ],
+    "completion_tokens": 27,
+    "speculative_rounds": 5
+  }
+]

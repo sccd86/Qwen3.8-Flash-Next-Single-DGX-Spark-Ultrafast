@@ -424,7 +424,7 @@
          out: dict = {"input_ids": input_ids, "positions": ctx.positions}
 --- /dev/null
 +++ b/hibana/model/flashnext/vision.py
-@@ -0,0 +1,67 @@
+@@ -0,0 +1,71 @@
 +# SPDX-License-Identifier: Apache-2.0
 +"""Flash-Next Qwen vision tower on the shared Hibana image interface.
 +
@@ -433,6 +433,7 @@
 +"""
 +from __future__ import annotations
 +import json
++import os
 +import torch
 +from PIL import Image
 +from transformers import Qwen2VLImageProcessorPil
@@ -442,19 +443,24 @@
 +PATCH=16
 +MERGE=2
 +MIN_PIXELS=256*256
-+MAX_PIXELS=1024*1024
++DEFAULT_MAX_PIXELS=2048*2048
++CHECKPOINT_MAX_PIXELS=4096*4096
 +IMAGE_TOKEN=248056
 +IMAGE_START=248053
 +IMAGE_END=248054
-+IDENTITY=b'qwen4-exp-vision:v1:patch16:merge2:pil-bicubic:65536-1048576\n'
 +
 +class QwenVision:
-+    image_token, image_start, image_end, identity = IMAGE_TOKEN, IMAGE_START, IMAGE_END, IDENTITY
++    image_token, image_start, image_end = IMAGE_TOKEN, IMAGE_START, IMAGE_END
 +    template_markers = True
 +    uses_mrope = True
-+    workspace_bytes = 1024 * 2**20
 +
 +    def __init__(self, weights, snap, device):
++        self.max_pixels = int(os.environ.get('HIBANA_VISION_MAX_PIXELS', DEFAULT_MAX_PIXELS))
++        if not MIN_PIXELS <= self.max_pixels <= CHECKPOINT_MAX_PIXELS:
++            raise ValueError(f'HIBANA_VISION_MAX_PIXELS must be {MIN_PIXELS} to {CHECKPOINT_MAX_PIXELS}')
++        self.identity = f'qwen4-exp-vision:v1:patch16:merge2:pil-bicubic:{MIN_PIXELS}-{self.max_pixels}\n'.encode('ascii')
++        # Keep the 1 GiB baseline and budget 3 GiB at 4 MiPx, scaling for larger caps.
++        self.workspace_bytes = max(1 << 30, 768 * self.max_pixels)
 +        self.device = torch.device(device)
 +        config=json.loads((snap / 'config.json').read_text())['vision_config']
 +        config.pop('model_type',None)
@@ -467,21 +473,19 @@
 +        r.inv_freq=1.0/(r.theta ** (torch.arange(0,r.dim,2,dtype=torch.float32,device=self.device)/r.dim))
 +        self.tower.eval()
 +        self.processor=Qwen2VLImageProcessorPil(patch_size=PATCH,temporal_patch_size=2,merge_size=MERGE,
-+                   size={'shortest_edge':MIN_PIXELS,'longest_edge':MAX_PIXELS},
++                   size={'shortest_edge':MIN_PIXELS,'longest_edge':self.max_pixels},
 +                   image_mean=[0.5]*3,image_std=[0.5]*3)
 +
 +    @property
 +    def bytes(self):
 +        return sum(p.numel()*p.element_size() for p in self.tower.parameters())
 +
-+    @staticmethod
-+    def grid(width,height):
-+        h,w=smart_resize(height,width,factor=PATCH*MERGE,min_pixels=MIN_PIXELS,max_pixels=MAX_PIXELS)
++    def grid(self,width,height):
++        h,w=smart_resize(height,width,factor=PATCH*MERGE,min_pixels=MIN_PIXELS,max_pixels=self.max_pixels)
 +        return 1,h//PATCH,w//PATCH
 +
-+    @classmethod
-+    def tokens(cls,width,height):
-+        _,h,w=cls.grid(width,height)
++    def tokens(self,width,height):
++        _,h,w=self.grid(width,height)
 +        return (h//MERGE)*(w//MERGE)
 +
 +    def preprocess(self,rgb):

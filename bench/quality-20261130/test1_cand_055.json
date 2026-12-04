@@ -1,0 +1,46 @@
+{
+  "code_1": {
+    "completion_tokens": 407,
+    "content": "```python\nimport bisect\n\n\ndef longest_increasing_subsequence(nums: list[int]) -> list[int]:\n    \"\"\"\n    Compute the longest increasing subsequence (LIS) of a list of integers\n    in O(n log n) time using patience sorting / binary search approach.\n    \n    Args:\n        nums: A list of integers.\n        \n    Returns:\n        A list representing one of the longest strictly increasing subsequences.\n    \"\"\"\n    if not nums:\n        return []\n    \n    # tails[i] will hold the smallest possible tail element for an increasing\n    # subsequence of length i+1\n    tails = []\n    # parent[i] stores the index of the previous element in the LIS ending at nums[i]\n    parent = [-1] * len(nums)\n    # indices[i] stores the index in nums of the element that is the tail of\n    # the increasing subsequence of length i+1\n    indices = []\n    \n    for i, num in enumerate(nums):\n        # Find the position where num should be inserted in tails\n        # We want the leftmost position where tails[pos] >= num (for strictly increasing)\n        pos = bisect.bisect_left(tails, num)\n        \n        if pos == len(tails):\n            tails.append(num)\n            indices.append(i)\n        else:\n            tails[pos] = num\n            indices[pos] = i\n        \n        # Set parent: the previous element in the subsequence ending at i\n        if pos > 0:\n            parent[i] = indices[pos - 1]\n    \n    # Reconstruct the LIS by backtracking through parent pointers\n    lis = []\n    idx = indices[-1] if indices else -1\n    while idx != -1:\n        lis.append(nums[idx])\n        idx = parent[idx]\n    \n    lis.reverse()\n    return lis\n```",
+    "finish_reason": "stop",
+    "reasoning": null,
+    "tool_calls": null
+  },
+  "code_2": {
+    "completion_tokens": 512,
+    "content": "```python\nclass LRUCache:\n    \"\"\"\n    LRU Cache implementation with O(1) get and put operations.\n    Uses a doubly-linked list to maintain order and a hash map for O(1) access.\n    \"\"\"\n\n    class Node:\n        \"\"\"Doubly linked list node to store key-value pairs.\"\"\"\n        def __init__(self, key: int = 0, value: int = 0):\n            self.key = key\n            self.value = value\n            self.prev = None\n            self.next = None\n\n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the LRU cache with a positive capacity.\n        \n        Args:\n            capacity: Maximum number of items the cache can hold.\n        \"\"\"\n        self.capacity = capacity\n        self.cache = {}  # key -> Node mapping for O(1) lookup\n        \n        # Dummy head and tail nodes to simplify edge cases\n        self.head = self.Node()  # Most recently used side\n        self.tail = self.Node()   # Least recently used side\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node: 'LRUCache.Node') -> None:\n        \"\"\"Remove a node from the doubly linked list.\"\"\"\n        prev_node = node.prev\n        next_node = node.next\n        prev_node.next = next_node\n        next_node.prev = prev_node\n\n    def _add_to_head(self, node: 'LRUCache.Node') -> None:\n        \"\"\"Add a node right after the head (most recently used position).\"\"\"\n        node.prev = self.head\n        node.next = self.head.next\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key: int) -> int:\n        \"\"\"\n        Get the value of the key if it exists in the cache, otherwise return -1.\n        Moves the accessed node to the head (most recently used).\n        \n        Args:\n            key: The key to look up.\n            \n        Returns:\n            The value associated with the key, or -1 if not found.\n        \"\"\"\n        if key not in self.cache:\n            return -1\n        \n        node = self.cache[key]\n        # Move to head as it's now most recently used\n        self._remove(node)\n        self._add_to_head(node)",
+    "finish_reason": "length",
+    "reasoning": null,
+    "tool_calls": null
+  },
+  "prose_1": {
+    "completion_tokens": 185,
+    "content": "Tidal locking begins when a planet\u2019s gravitational pull exerts differential forces on its moon, creating tidal bulges on the moon\u2019s surface. If the moon rotates faster than it orbits, friction within its interior constantly tries to drag these bulges back into alignment with the planet, acting as a brake that gradually slows the moon\u2019s rotation. Over time, this energy dissipation reduces the moon\u2019s spin rate until it matches its orbital period, resulting in a state where the same hemisphere always faces the planet.\n\nOnce the rotation period equals the orbital period, the system reaches a stable equilibrium known as tidal locking. In this state, the tidal bulges remain permanently aligned with the line connecting the two bodies, eliminating further internal friction and torque. Consequently, the moon becomes permanently locked, showing only one face to the planet while the other side remains hidden from view, a phenomenon observed in many major moons, including Earth\u2019s Moon.",
+    "finish_reason": "stop",
+    "reasoning": null,
+    "tool_calls": null
+  },
+  "prose_2": {
+    "completion_tokens": 211,
+    "content": "Elias\u2019s breath held steady as he leaned over the workbench, the single lamp casting long, dancing shadows across the scattered gears. The brass pocket watch lay open, its heart exposed in a labyrinth of tiny, intricate mechanisms. For decades, Elias had coaxed time back into these silent metal shells, but this one felt different. It wasn\u2019t just broken; it was grieving.\n\nWith tweezers finer than eyelashes, he lifted a microscopic spring, its tension lost to years of neglect. The air smelled of oil and old dust. He replaced the worn pivot, his hands moving with the precision of a surgeon and the tenderness of a lover. A final click echoed in the quiet shop. He wound the crown, the resistance smooth and familiar. Then, a sound. *Tick. Tick. Tick.* The balance wheel began its rhythmic dance, a heartbeat restored. Elias smiled, watching the second hand sweep forward, erasing the silence that had held the watch captive for so long. Time, once again, moved forward.",
+    "finish_reason": "stop",
+    "reasoning": null,
+    "tool_calls": null
+  },
+  "tool_1": {
+    "completion_tokens": 68,
+    "content": null,
+    "finish_reason": "tool_calls",
+    "reasoning": null,
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"attendees\": [\"Alice\", \"Bob\"], \"date\": \"2027-05-14\", \"title\": \"Q4 Architecture Review\"}",
+          "name": "schedule_meeting"
+        },
+        "id": "call_05ec7288706544f9af1c0d0b",
+        "type": "function"
+      }
+    ]
+  }
+}

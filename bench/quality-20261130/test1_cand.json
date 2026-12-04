@@ -1,0 +1,46 @@
+{
+  "code_1": {
+    "completion_tokens": 405,
+    "content": "```python\nimport bisect\n\n\ndef longest_increasing_subsequence(nums: list[int]) -> list[int]:\n    \"\"\"\n    Compute the longest increasing subsequence (LIS) of a list of integers\n    in O(n log n) time using patience sorting / binary search approach.\n    \n    Args:\n        nums: A list of integers.\n        \n    Returns:\n        A list representing one of the longest increasing subsequences.\n    \"\"\"\n    if not nums:\n        return []\n    \n    # tails[i] holds the smallest tail element for an increasing subsequence of length i+1\n    tails = []\n    # parent[i] stores the index of the previous element in the LIS ending at nums[i]\n    parent = [-1] * len(nums)\n    # indices[i] stores the index in nums of the element that is tails[i]\n    indices = []\n    \n    for i, num in enumerate(nums):\n        # Find the position where num should be inserted in tails\n        # We want the leftmost position where tails[pos] >= num (for strictly increasing)\n        pos = bisect.bisect_left(tails, num)\n        \n        if pos == len(tails):\n            tails.append(num)\n            indices.append(i)\n        else:\n            tails[pos] = num\n            indices[pos] = i\n        \n        # Set parent: if pos > 0, the previous element in the subsequence is indices[pos-1]\n        if pos > 0:\n            parent[i] = indices[pos - 1]\n    \n    # Reconstruct the LIS by backtracking through parent pointers\n    lis = []\n    idx = indices[-1]  # Start from the last element of the longest subsequence\n    while idx != -1:\n        lis.append(nums[idx])\n        idx = parent[idx]\n    \n    lis.reverse()\n    return lis\n```",
+    "finish_reason": "stop",
+    "reasoning": null,
+    "tool_calls": null
+  },
+  "code_2": {
+    "completion_tokens": 512,
+    "content": "```python\nclass LRUCache:\n    \"\"\"\n    LRU Cache implementation with O(1) get and put operations.\n    Uses a doubly-linked list and a hash map to achieve O(1) time complexity.\n    \"\"\"\n\n    class Node:\n        \"\"\"Doubly linked list node to store key-value pairs.\"\"\"\n        __slots__ = ['key', 'value', 'prev', 'next']\n\n        def __init__(self, key: int = 0, value: int = 0):\n            self.key = key\n            self.value = value\n            self.prev = None\n            self.next = None\n\n    def __init__(self, capacity: int):\n        \"\"\"\n        Initialize the LRU cache with a given capacity.\n        \n        Args:\n            capacity: Maximum number of items the cache can hold.\n        \"\"\"\n        self.capacity = capacity\n        self.cache = {}  # key -> Node mapping for O(1) lookup\n        \n        # Dummy head and tail nodes to simplify edge cases\n        self.head = self.Node()  # Most recently used side\n        self.tail = self.Node()  # Least recently used side\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node: 'LRUCache.Node') -> None:\n        \"\"\"Remove a node from the doubly linked list.\"\"\"\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _add_to_front(self, node: 'LRUCache.Node') -> None:\n        \"\"\"Add a node right after the head (most recently used position).\"\"\"\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key: int) -> int:\n        \"\"\"\n        Get the value of the key if it exists in the cache, otherwise return -1.\n        Moves the accessed node to the front (most recently used).\n        \n        Args:\n            key: The key to look up.\n            \n        Returns:\n            The value associated with the key, or -1 if not found.\n        \"\"\"\n        if key not in self.cache:\n            return -1\n        \n        node = self.cache[key]\n        # Move to front as it's now most recently used\n        self._remove(node)\n        self._add_to",
+    "finish_reason": "length",
+    "reasoning": null,
+    "tool_calls": null
+  },
+  "prose_1": {
+    "completion_tokens": 153,
+    "content": "Tidal locking begins when a planet\u2019s gravitational pull exerts differential forces on its moon, creating tidal bulges on the moon's surface. If the moon rotates faster than it orbits, these bulges are dragged ahead of the line connecting the two bodies due to internal friction. This offset creates a gravitational torque that acts against the moon's rotation, gradually sapping its angular momentum and slowing down its spin rate.\n\nOver time, this braking effect continues until the moon's rotational period matches its orbital period. At this equilibrium point, the tidal bulges align permanently with the planet, eliminating the torque that was slowing the rotation. The moon then becomes tidally locked, meaning it rotates exactly once per orbit, keeping the same hemisphere facing the planet at all times.",
+    "finish_reason": "stop",
+    "reasoning": null,
+    "tool_calls": null
+  },
+  "prose_2": {
+    "completion_tokens": 218,
+    "content": "Elias adjusted his loupe, the brass pocket watch resting on his velvet mat like a sleeping heart. The air in his shop smelled of oil and old wood. He picked up his tweezers, steady as stone. The mainspring had snapped, a tiny, coiled serpent of steel. With a breath held tight, he extracted the broken fragment. It was delicate work, requiring the patience of a saint and the hands of a surgeon.\n\nHe selected a new spring from his drawer, winding it carefully with a specialized tool. The click of the ratchet was a satisfying, rhythmic sound in the quiet room. He reassembled the gears, each tooth meshing perfectly with its neighbor. Finally, he placed the balance wheel back into its jewel bearing. A gentle nudge, and the escapement began to tick. *Tick. Tick. Tick.* The heartbeat returned, strong and steady. Elias smiled, the lines around his eyes deepening. He wound the crown, feeling the tension build, and closed the cover. Time, once again, was whole.",
+    "finish_reason": "stop",
+    "reasoning": null,
+    "tool_calls": null
+  },
+  "tool_1": {
+    "completion_tokens": 68,
+    "content": null,
+    "finish_reason": "tool_calls",
+    "reasoning": null,
+    "tool_calls": [
+      {
+        "function": {
+          "arguments": "{\"attendees\": [\"Alice\", \"Bob\"], \"date\": \"2027-05-14\", \"title\": \"Q4 Architecture Review\"}",
+          "name": "schedule_meeting"
+        },
+        "id": "call_c296add634eb40188c43c4c7",
+        "type": "function"
+      }
+    ]
+  }
+}

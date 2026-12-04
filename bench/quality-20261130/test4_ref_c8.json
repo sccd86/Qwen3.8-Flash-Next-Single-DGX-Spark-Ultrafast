@@ -1,0 +1,34 @@
+{
+  "label": "ref-v12-c8",
+  "median_tok_s": 275.8,
+  "runs": [
+    273.6,
+    275.8,
+    285.3
+  ],
+  "all_ok": true,
+  "log_errors": [],
+  "rounds": [
+    {
+      "round": 1,
+      "ok": true,
+      "total_tok_s": 273.6,
+      "total_tokens": 2519,
+      "errors": []
+    },
+    {
+      "round": 2,
+      "ok": true,
+      "total_tok_s": 275.8,
+      "total_tokens": 2505,
+      "errors": []
+    },
+    {
+      "round": 3,
+      "ok": true,
+      "total_tok_s": 285.3,
+      "total_tokens": 2505,
+      "errors": []
+    }
+  ]
+}

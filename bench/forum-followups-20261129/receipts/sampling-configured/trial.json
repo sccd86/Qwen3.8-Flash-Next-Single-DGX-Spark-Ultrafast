@@ -1,0 +1,13 @@
+{
+  "image": "hibana-flashnext-vision:d474b74d-v12",
+  "settings": {
+    "HIBANA_DRAFT_VOCAB": "98304",
+    "HIBANA_DEVICE_ACCEPT": "0",
+    "DEFAULT_TEMPERATURE": "0.37",
+    "DEFAULT_TOP_P": "0.73"
+  },
+  "memory_floor_kib": 12582912,
+  "exit_code": 0,
+  "minimum_available_kib": 15602004,
+  "mem_total_kib": 129168420
+}

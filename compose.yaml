@@ -4,7 +4,7 @@
 name: hibana-flashnext-vision
 
 x-image: &image
-  image: ${HIBANA_IMAGE:-hibana-flashnext-vision:d474b74d-v7}
+  image: ${HIBANA_IMAGE:-hibana-flashnext-vision:d474b74d-v20}
   build:
     context: .
     args:
@@ -16,13 +16,19 @@ x-paths: &paths
   HIBANA_RESULTS: /data
   HF_TOKEN: ${HF_TOKEN:-}
 
+# Both services run Python entrypoints. Docker captures a pipe, not a TTY, so Python would block-buffer stdout:
+# startup and download progress would show up late (or be lost when the process exits). Keep every line immediate.
+x-python: &python
+  PYTHONUNBUFFERED: "1"
+  PYTHONIOENCODING: UTF-8
+
 services:
   # One-shot: the checkpoint into the shared HF cache, the 3-bit copies into DATA_DIR. A no-op once present.
   download:
     <<: *image
     entrypoint: ["bash", "/download.sh"]
     environment:
-      <<: *paths
+      <<: [*paths, *python]
       PROPOSER: ${PROPOSER:-mtp}
       TUNING: ${TUNING:-v1.1}
       DRAFT_HEAD_REPO: ${DRAFT_HEAD_REPO:-}
@@ -52,7 +58,7 @@ services:
       memlock: -1
       stack: 67108864
     environment:
-      <<: *paths
+      <<: [*paths, *python]
       HF_HUB_OFFLINE: "1"
       PROFILE: ${PROFILE:-fast}
       # v1.1 (default): distilled draft head, repetition guard, GB10 kernels, accept_soft 0.35; v1.1-exact; stock (tools/serve.sh).
@@ -69,10 +75,40 @@ services:
       PORT: ${PORT:-8888}
       # Image input (patches 0002 and 0003): 1 loads the vision tower (0.84 GiB), 0 serves text only.
       HIBANA_VISION: ${VISION:-1}
+      VISION_MAX_PIXELS: ${VISION_MAX_PIXELS:-4194304}
+      DEFAULT_TEMPERATURE: ${DEFAULT_TEMPERATURE:-}
+      DEFAULT_TOP_P: ${DEFAULT_TOP_P:-}
+      # Empty leaves the profile and engine defaults in charge.
+      HIBANA_THINK_GUARD: ${HIBANA_THINK_GUARD:-}
+      HIBANA_TG_LONG_N: ${HIBANA_TG_LONG_N:-}
+      HIBANA_TG_LONG_WIN: ${HIBANA_TG_LONG_WIN:-}
+      HIBANA_TG_LONG_THINK_K: ${HIBANA_TG_LONG_THINK_K:-}
+      HIBANA_TG_LONG_THINK_HARD_K: ${HIBANA_TG_LONG_THINK_HARD_K:-}
+      HIBANA_TG_LONG_THINK_NOV_MAX: ${HIBANA_TG_LONG_THINK_NOV_MAX:-}
+      HIBANA_TG_LONG_VIS_N: ${HIBANA_TG_LONG_VIS_N:-}
+      HIBANA_TG_LONG_VIS_K: ${HIBANA_TG_LONG_VIS_K:-}
+      HIBANA_TG_LONG_VIS_HARD_K: ${HIBANA_TG_LONG_VIS_HARD_K:-}
+      HIBANA_TG_LONG_VIS_NOV_MAX: ${HIBANA_TG_LONG_VIS_NOV_MAX:-}
+      HIBANA_TG_SHORT_N: ${HIBANA_TG_SHORT_N:-}
+      HIBANA_TG_SHORT_WIN: ${HIBANA_TG_SHORT_WIN:-}
+      HIBANA_TG_SHORT_VIS_WIN: ${HIBANA_TG_SHORT_VIS_WIN:-}
+      HIBANA_TG_SHORT_THINK_K: ${HIBANA_TG_SHORT_THINK_K:-}
+      HIBANA_TG_SHORT_VIS_K: ${HIBANA_TG_SHORT_VIS_K:-}
+      HIBANA_TG_NOVELTY_MAX: ${HIBANA_TG_NOVELTY_MAX:-}
+      HIBANA_TG_SHORT_HARD_K: ${HIBANA_TG_SHORT_HARD_K:-}
+      HIBANA_TG_SHORT_HARD_NOV_MAX: ${HIBANA_TG_SHORT_HARD_NOV_MAX:-}
+      HIBANA_TG_CODE_LONG_N: ${HIBANA_TG_CODE_LONG_N:-}
+      HIBANA_TG_CODE_LONG_WIN: ${HIBANA_TG_CODE_LONG_WIN:-}
+      HIBANA_TG_CODE_LONG_K: ${HIBANA_TG_CODE_LONG_K:-}
+      HIBANA_TG_CODE_NOVELTY_MAX: ${HIBANA_TG_CODE_NOVELTY_MAX:-}
+      HIBANA_TG_CODE_PERIODIC_REPS: ${HIBANA_TG_CODE_PERIODIC_REPS:-}
+      HIBANA_TG_CODE_PERIODIC_P1_REPS: ${HIBANA_TG_CODE_PERIODIC_P1_REPS:-}
       # Draft head reads only the most common vocabulary rows (empty: 98,304 with TUNING=v1.1, 131,072 with stock):
       # faster decode on English and code. The model still verifies against the full vocabulary. Set 0 (full
       # vocabulary) for mostly non-English text.
       HIBANA_DRAFT_VOCAB: ${DRAFT_VOCAB:-}
+      # Sampled soft acceptance gate (K:M or off). Empty uses 3:2.0 with TUNING=v1.1.
+      HIBANA_ACCEPT_SOFT_GATE: ${ACCEPT_SOFT_GATE:-}
       # Long-context MTP draft attention guided by the target model's verify-time sparse attention page selection.
       HIBANA_MTP_QSA_GUIDE: ${MTP_QSA_GUIDE:-}
       HIBANA_QSA_GUIDE_LAYER: ${QSA_GUIDE_LAYER:-}
@@ -81,6 +117,11 @@ services:
       HIBANA_MTP_QSA_GUIDE_MIN_CONTEXT: ${MTP_QSA_GUIDE_MIN_CONTEXT:-}
       # Sparse attention prefill backend. Empty uses auto in TUNING=v1.1: optimized prefill where supported.
       HIBANA_QSA_PREFILL_BACKEND: ${QSA_PREFILL_BACKEND:-}
+      # Per-request JSON log lines on stdout (patch 0010): method, path, status, latency, token counts, timings, spec stats.
+      # Set LOG_REQUESTS=0 to turn them off; LOG_IGNORE is a comma-separated list of extra paths to skip.
+      # /health, /ready and /metrics are always skipped so the healthcheck does not bury real traffic.
+      HIBANA_LOG_REQUESTS: ${LOG_REQUESTS:-1}
+      HIBANA_LOG_IGNORE: ${LOG_IGNORE:-}
     volumes:
       - ./tools/serve.sh:/serve.sh:ro
       - ./tools/health.sh:/health.sh:ro

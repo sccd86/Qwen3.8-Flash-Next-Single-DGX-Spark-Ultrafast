@@ -1,0 +1,11 @@
+{
+  "image": "hibana-flashnext-vision:d474b74d-v12",
+  "settings": {
+    "VISION_MAX_PIXELS": "4194304",
+    "HIBANA_DRAFT_VOCAB": "0"
+  },
+  "memory_floor_kib": 12582912,
+  "exit_code": 0,
+  "minimum_available_kib": 15695184,
+  "mem_total_kib": 129168420
+}

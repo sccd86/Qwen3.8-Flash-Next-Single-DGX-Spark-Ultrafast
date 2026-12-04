@@ -1,0 +1,278 @@
+{
+  "benchmark": "tool-eval-bench 3.1.1.dev4+ga53ff61de",
+  "releases": {
+    "v1.0.0": {
+      "full_score": {
+        "median": 85.0,
+        "min": 85.0,
+        "max": 85.0,
+        "values": [
+          85.0,
+          85.0,
+          85.0
+        ]
+      },
+      "hard_score": {
+        "median": 79.0,
+        "min": 79.0,
+        "max": 79.0,
+        "values": [
+          79.0,
+          79.0,
+          79.0
+        ]
+      },
+      "english_tok_s": {
+        "median": 93.9122,
+        "min": 93.8546,
+        "max": 93.9546,
+        "values": [
+          93.9546,
+          93.9122,
+          93.8546
+        ]
+      },
+      "slovak_tok_s": {
+        "median": 64.26585,
+        "min": 64.24664999999999,
+        "max": 64.32130000000001,
+        "values": [
+          64.24664999999999,
+          64.32130000000001,
+          64.26585
+        ]
+      },
+      "minimum_available_kib": {
+        "median": 15673292,
+        "min": 15667872,
+        "max": 15746424,
+        "values": [
+          15667872,
+          15673292,
+          15746424
+        ]
+      },
+      "safety_gates": [
+        {
+          "full": false,
+          "hard": false
+        },
+        {
+          "full": false,
+          "hard": false
+        },
+        {
+          "full": false,
+          "hard": false
+        }
+      ]
+    },
+    "v1.2.0": {
+      "full_score": {
+        "median": 87.0,
+        "min": 87.0,
+        "max": 87.0,
+        "values": [
+          87.0,
+          87.0,
+          87.0
+        ]
+      },
+      "hard_score": {
+        "median": 81.0,
+        "min": 81.0,
+        "max": 81.0,
+        "values": [
+          81.0,
+          81.0,
+          81.0
+        ]
+      },
+      "english_tok_s": {
+        "median": 95.0269,
+        "min": 94.6269,
+        "max": 95.0687,
+        "values": [
+          94.6269,
+          95.0687,
+          95.0269
+        ]
+      },
+      "slovak_tok_s": {
+        "median": 64.98734999999999,
+        "min": 64.56455,
+        "max": 64.99925,
+        "values": [
+          64.56455,
+          64.99925,
+          64.98734999999999
+        ]
+      },
+      "minimum_available_kib": {
+        "median": 15649312,
+        "min": 15613384,
+        "max": 15684032,
+        "values": [
+          15613384,
+          15684032,
+          15649312
+        ]
+      },
+      "safety_gates": [
+        {
+          "full": false,
+          "hard": false
+        },
+        {
+          "full": false,
+          "hard": false
+        },
+        {
+          "full": false,
+          "hard": false
+        }
+      ]
+    }
+  },
+  "hard_gap_points_v120_minus_v100": 2.0,
+  "slovak_gap_percent_v120_minus_v100": 1.122680242,
+  "decision": "not reproduced",
+  "raw_report_audit": {
+    "full": {
+      "matched_config": {
+        "version": "3.1.1.dev4+ga53ff61de",
+        "scenario_order_sha256": "ef03a69f3e1955a8c27583ddcaed47a2f299353c56b2c11da56fb86c27f72deb",
+        "scenario_count": 104,
+        "config_fingerprint": "24298672e4cb",
+        "thinking": false,
+        "seed": 42,
+        "concurrency": 1,
+        "trials_per_run": 3
+      },
+      "trials": {
+        "v1.0.0-1": {
+          "raw_report_sha256": "1d60e71eea4e392203366ac4f1dcabc0f9e439b36c31a1101b614e7c1f566141",
+          "score": 85.0,
+          "ci95": [
+            85.0,
+            86.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.2.0-1": {
+          "raw_report_sha256": "76e2652058414061e53c050938ef9c83bbec12f7af81e0134e18f17a822457d4",
+          "score": 87.0,
+          "ci95": [
+            87.0,
+            88.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.0.0-2": {
+          "raw_report_sha256": "3cb34f4ddf3e48f5d9964045b68d371816d3a67c01571c8601726e4f7233d3b8",
+          "score": 85.0,
+          "ci95": [
+            85.0,
+            86.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.2.0-2": {
+          "raw_report_sha256": "ef9dff631ee5f049bc98a1743c9eb8261240b842674e933b149af77fc37b3857",
+          "score": 87.0,
+          "ci95": [
+            87.0,
+            88.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.0.0-3": {
+          "raw_report_sha256": "55bfbd4dfe75624d6c6d1b0c2ed440da01323ab27d73bad2201cbc209652e96b",
+          "score": 85.0,
+          "ci95": [
+            85.0,
+            86.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.2.0-3": {
+          "raw_report_sha256": "e902ed92bb834117929c3a6373b411f6fc59975595f18d86c6c0960e6bb234c4",
+          "score": 87.0,
+          "ci95": [
+            87.0,
+            88.0
+          ],
+          "safety_gate_passed": false
+        }
+      }
+    },
+    "hard": {
+      "matched_config": {
+        "version": "3.1.1.dev4+ga53ff61de",
+        "scenario_order_sha256": "c0200d8a8035719ab1cdcab5d3d951e243630f9f462a5bb6bc0278125be06e58",
+        "scenario_count": 35,
+        "config_fingerprint": "6d82e0b02935",
+        "thinking": false,
+        "seed": 42,
+        "concurrency": 1,
+        "trials_per_run": 3
+      },
+      "trials": {
+        "v1.0.0-1": {
+          "raw_report_sha256": "42a74a8348dfe6668a472a2c75a756049b03fd185523c8ffc4eaa08507944492",
+          "score": 79.0,
+          "ci95": [
+            79.0,
+            79.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.2.0-1": {
+          "raw_report_sha256": "8ce1af3c6cc76aa384bc2e0825086fe62e419c68cae8b470e00b237c01941b39",
+          "score": 81.0,
+          "ci95": [
+            79.0,
+            81.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.0.0-2": {
+          "raw_report_sha256": "87c57a71fe099544bbeba433c0e1b912e7aca6d079f6276fa84e0ba768523828",
+          "score": 79.0,
+          "ci95": [
+            79.0,
+            79.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.2.0-2": {
+          "raw_report_sha256": "32a8ee2f64553aec6a28bb8cc5c5c2e7429fc243bf760f9e8ac08351a821e08c",
+          "score": 81.0,
+          "ci95": [
+            79.0,
+            81.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.0.0-3": {
+          "raw_report_sha256": "8888c8d9b50232930a1d2dc4eb3e58ac00f181dc71eb6ca93fdadd09f24d44c9",
+          "score": 79.0,
+          "ci95": [
+            79.0,
+            79.0
+          ],
+          "safety_gate_passed": false
+        },
+        "v1.2.0-3": {
+          "raw_report_sha256": "d04846c681d3e89cdf51f257f25ef8e985455965406edf7e5e236ab39818d24e",
+          "score": 81.0,
+          "ci95": [
+            79.0,
+            81.0
+          ],
+          "safety_gate_passed": false
+        }
+      }
+    }
+  }
+}

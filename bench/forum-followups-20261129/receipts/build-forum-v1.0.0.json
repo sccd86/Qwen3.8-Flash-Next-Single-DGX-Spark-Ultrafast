@@ -1,0 +1,8 @@
+{
+  "image": "hibana-flashnext-vision:forum-v1.0.0",
+  "source": "releases/v1.0.0",
+  "exit_code": 0,
+  "minimum_available_kib": 15609116,
+  "memory_floor_kib": 12582912,
+  "image_id": "sha256:69d3411bc3f7fd6dfef31b8acf97fe8a7f3795d7d8cbd02c1e583b58bc127a1d"
+}

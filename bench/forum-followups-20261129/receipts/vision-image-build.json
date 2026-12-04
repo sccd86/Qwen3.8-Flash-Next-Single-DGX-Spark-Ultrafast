@@ -1,0 +1,7 @@
+{
+  "image": "hibana-flashnext-vision:d474b74d-v8",
+  "result": 0,
+  "minimum_available_kib": 15475708,
+  "memory_floor_kib": 12582912,
+  "image_id": "sha256:60781c746ae5ec27501215b1ca77354ddce23a382d19d2321a13110552f741af"
+}

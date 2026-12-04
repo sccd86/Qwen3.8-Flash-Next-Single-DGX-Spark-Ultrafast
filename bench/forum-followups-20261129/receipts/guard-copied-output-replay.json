@@ -1,0 +1,35 @@
+{
+  "period_3": {
+    "out_tokens": 72,
+    "token": 248046
+  },
+  "period_30": {
+    "out_tokens": 192,
+    "token": 248046
+  },
+  "open_from_prefill": {
+    "tokens_preserved": 2402
+  },
+  "open_in_speculative_round": {
+    "tokens_preserved": 2403
+  },
+  "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "copy_chunk_sizes": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "slide_links": {
+    "tokens_preserved": 1552
+  },
+  "six_path_lines": {
+    "tokens_preserved": 300
+  },
+  "six_path_lines_with_preface": {
+    "tokens_preserved": 306
+  },
+  "six_path_lines_with_leading_newline": {
+    "tokens_preserved": 301
+  }
+}

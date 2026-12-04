@@ -1,0 +1,10 @@
+{
+  "http": 200,
+  "text_returned": true,
+  "image": "hibana-flashnext-vision:d474b74d-v7",
+  "compose_files": [
+    "/home/plogan/experiments/hibana-flashnext-fast/compose.yaml",
+    "/home/plogan/experiments/hibana-flashnext-fast/vision-enabled.yml"
+  ],
+  "minimum_available_kib": 15700700
+}

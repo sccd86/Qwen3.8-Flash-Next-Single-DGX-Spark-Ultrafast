@@ -7,7 +7,7 @@ TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 shot() { "$CHROME" --headless=new --disable-gpu --user-data-dir="$TMP/profile" --hide-scrollbars \
   --allow-file-access-from-files --virtual-time-budget=3000 "$@" >/dev/null 2>&1; }
 # media/header.jpg is the announcement image, not rendered here (bench/header.html is the old header, kept for reference).
-for chart in speed quality; do H=900; [ "$chart" = quality ] && H=1500; for theme in light dark; do
+for chart in speed quality; do H=900; [ "$chart" = quality ] && H=2100; for theme in light dark; do
   sed -e "s/<html lang=\"en\">/<html lang=\"en\" data-theme=\"$theme\">/" -e 's#</head>#<style>details{display:none}</style></head>#' \
     "bench/$chart-chart.html" > "bench/_render.html"
   shot --window-size=1180,$H --force-device-scale-factor=2 --screenshot="$PWD/media/$chart-chart-$theme.png" "file://$PWD/bench/_render.html"

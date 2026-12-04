@@ -1,0 +1,8 @@
+{
+  "image": "hibana-flashnext-vision:d474b74d-v10",
+  "source": "recipe-v10",
+  "exit_code": 0,
+  "minimum_available_kib": 15505496,
+  "memory_floor_kib": 12582912,
+  "image_id": "sha256:762228572d8e9c5f5974bfc439e9735ebe0c1b10f606fb56e00f72e4e1417ff6"
+}

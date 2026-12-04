@@ -1,0 +1,11 @@
+{
+  "source_sha256": "53c39729fcd43e8b0519930c6b63547711ad27b49b448863e13c987662dc8f96",
+  "held_baton_kept": true,
+  "released_baton_removed": true,
+  "absent_baton_is_noop": true,
+  "nonempty_baton_kept": true,
+  "hard_link_kept": true,
+  "symbolic_link_kept": true,
+  "logged_removal": "torch extension hibana_hyper_mix_v2_fixture: removed abandoned lock",
+  "minimum_available_kib": 16427756
+}

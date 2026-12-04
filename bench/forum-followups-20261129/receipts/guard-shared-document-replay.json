@@ -1,0 +1,54 @@
+{
+  "period_3": {
+    "out_tokens": 72,
+    "token": 248046
+  },
+  "period_30": {
+    "out_tokens": 192,
+    "token": 248046
+  },
+  "open_from_prefill": {
+    "tokens_preserved": 2402
+  },
+  "open_in_speculative_round": {
+    "tokens_preserved": 2403
+  },
+  "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3",
+  "copy_chunk_sizes": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "same_document_slide_links": {
+    "tokens_preserved": 1512
+  },
+  "same_document_numbered_slide_links": {
+    "tokens_preserved": 1599
+  },
+  "six_path_lines": {
+    "tokens_preserved": 300
+  },
+  "six_path_lines_with_preface": {
+    "tokens_preserved": 306
+  },
+  "six_path_lines_with_leading_newline": {
+    "tokens_preserved": 301
+  },
+  "repeated_identical_link": {
+    "out_tokens": 345,
+    "token": 248046
+  },
+  "same_document_prior_candidate_cuts": {
+    "original": {
+      "out_tokens": 129,
+      "expected_tokens": 1512,
+      "reason": "long_lownov_n24_k3"
+    },
+    "v11": {
+      "out_tokens": 577,
+      "expected_tokens": 1512,
+      "reason": "long_n24_k12"
+    }
+  }
+}

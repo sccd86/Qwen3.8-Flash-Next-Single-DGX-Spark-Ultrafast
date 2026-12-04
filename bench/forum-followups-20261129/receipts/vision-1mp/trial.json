@@ -1,0 +1,8 @@
+{
+  "cap_pixels": 1048576,
+  "image": "hibana-flashnext-vision:d474b74d-v8",
+  "memory_floor_kib": 12582912,
+  "exit_code": 0,
+  "minimum_available_kib": 15558100,
+  "mem_total_kib": 129168420
+}

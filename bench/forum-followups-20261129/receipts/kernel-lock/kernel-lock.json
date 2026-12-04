@@ -1,0 +1,5 @@
+{
+  "image": "hibana-flashnext-vision:d474b74d-v12",
+  "memory_floor_kib": 12582912,
+  "minimum_available_kib": 15578856
+}

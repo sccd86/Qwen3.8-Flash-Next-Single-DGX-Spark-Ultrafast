@@ -1,0 +1,1 @@
+100K_T1 (prompt=100460): decode=93.0 tok/s  ttft=17.62s

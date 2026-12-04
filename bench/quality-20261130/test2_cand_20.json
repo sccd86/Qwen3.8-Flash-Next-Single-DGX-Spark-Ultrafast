@@ -1,0 +1,125 @@
+{
+  "label": "cand-v20-s2.0",
+  "chain_ground_truth": 863,
+  "list_a": [
+    {
+      "run": 1,
+      "finish_reason": "stop",
+      "guard_fired": false,
+      "guard_logs": [],
+      "degenerated": true,
+      "degenerated_at": "reasoning word ~3109",
+      "distinct_valid_lines": 301,
+      "completion_tokens": 14368,
+      "decode_tok_s": 193.7
+    },
+    {
+      "run": 2,
+      "finish_reason": "stop",
+      "guard_fired": false,
+      "guard_logs": [],
+      "degenerated": true,
+      "degenerated_at": "reasoning word ~1296",
+      "distinct_valid_lines": 300,
+      "completion_tokens": 12853,
+      "decode_tok_s": 185.6
+    },
+    {
+      "run": 3,
+      "finish_reason": "length",
+      "guard_fired": false,
+      "guard_logs": [],
+      "degenerated": true,
+      "degenerated_at": "content line 478",
+      "distinct_valid_lines": 373,
+      "completion_tokens": 16384,
+      "decode_tok_s": 185.5
+    },
+    {
+      "run": 4,
+      "finish_reason": "stop",
+      "guard_fired": false,
+      "guard_logs": [],
+      "degenerated": false,
+      "degenerated_at": null,
+      "distinct_valid_lines": 300,
+      "completion_tokens": 12740,
+      "decode_tok_s": 197.2
+    },
+    {
+      "run": 5,
+      "finish_reason": "length",
+      "guard_fired": true,
+      "guard_logs": [
+        "think_guard: req=5 type=think_rep closed <think> on long_n24_k6 at out_len=4629"
+      ],
+      "degenerated": true,
+      "degenerated_at": "content word ~1508 reasoning word ~1577",
+      "distinct_valid_lines": 367,
+      "completion_tokens": 16384,
+      "decode_tok_s": 177.5
+    }
+  ],
+  "chain_b": [
+    {
+      "run": 1,
+      "finish_reason": "stop",
+      "guard_fired": false,
+      "guard_logs": [],
+      "degenerated": false,
+      "degenerated_at": null,
+      "answer_correct": true,
+      "parsed_answer": 863,
+      "completion_tokens": 9041,
+      "decode_tok_s": 234.3
+    },
+    {
+      "run": 2,
+      "finish_reason": "stop",
+      "guard_fired": false,
+      "guard_logs": [],
+      "degenerated": false,
+      "degenerated_at": null,
+      "answer_correct": true,
+      "parsed_answer": 863,
+      "completion_tokens": 7900,
+      "decode_tok_s": 231.2
+    },
+    {
+      "run": 3,
+      "finish_reason": "stop",
+      "guard_fired": false,
+      "guard_logs": [],
+      "degenerated": false,
+      "degenerated_at": null,
+      "answer_correct": true,
+      "parsed_answer": 863,
+      "completion_tokens": 10345,
+      "decode_tok_s": 232.1
+    },
+    {
+      "run": 4,
+      "finish_reason": "stop",
+      "guard_fired": false,
+      "guard_logs": [],
+      "degenerated": false,
+      "degenerated_at": null,
+      "answer_correct": true,
+      "parsed_answer": 863,
+      "completion_tokens": 8261,
+      "decode_tok_s": 235.6
+    },
+    {
+      "run": 5,
+      "finish_reason": "stop",
+      "guard_fired": false,
+      "guard_logs": [],
+      "degenerated": false,
+      "degenerated_at": null,
+      "answer_correct": true,
+      "parsed_answer": 863,
+      "completion_tokens": 7607,
+      "decode_tok_s": 237.8
+    }
+  ]
+}

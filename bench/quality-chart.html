@@ -20,13 +20,15 @@
     --fast: #2a78d6;
     --exact11: #93bdee;
     --v10: #c3c2bb;
+    --v13: #c3c2bb;
+    --soft20: #eb6834;
   }
   @media (prefers-color-scheme: dark) {
     :root:where(:not([data-theme="light"])) .viz-root {
       color-scheme: dark;
       --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #9a998f;
       --grid: #2e2e2c; --axis: #4a4945; --dot-off: #33332f;
-      --typical: #4f4e4a; --exact: #7a7973; --fast: #3987e5; --exact11: #2c5a8f; --v10: #5c5b57;
+      --typical: #4f4e4a; --exact: #7a7973; --fast: #3987e5; --exact11: #2c5a8f; --v10: #5c5b57; --v13: #5c5b57; --soft20: #d95926;
     }
     :root:where(:not([data-theme="light"])) body { background: #1a1a19; }
   }
@@ -34,7 +36,7 @@
     color-scheme: dark;
     --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #9a998f;
     --grid: #2e2e2c; --axis: #4a4945; --dot-off: #33332f;
-    --typical: #4f4e4a; --exact: #7a7973; --fast: #3987e5; --exact11: #2c5a8f; --v10: #5c5b57;
+    --typical: #4f4e4a; --exact: #7a7973; --fast: #3987e5; --exact11: #2c5a8f; --v10: #5c5b57; --v13: #5c5b57; --soft20: #d95926;
   }
   :root[data-theme="dark"] body { background: #1a1a19; }
   * { box-sizing: border-box; }
@@ -75,10 +77,20 @@
 </head>
 <body>
 <div class="viz-root">
-  <h1>Quality: v1.1.0 against v1.0.0, and stock <code>fast</code> against reference setups</h1>
-  <p class="sub">Top: our own runs of both versions on one Spark. Bottom: Hibana's stock <code>fast</code>, measured by others.</p>
+  <h1>Quality: v1.4.0 against v1.3.0, earlier releases, and stock <code>fast</code></h1>
+  <p class="sub">Top: v1.4.0 and v1.3.0 run back to back on one Spark. Middle: v1.1.0 against v1.0.0. Bottom: Hibana's stock <code>fast</code>, measured by others.</p>
 
-  <h2>v1.1.0 on this build</h2>
+  <h2>v1.4.0 on this build</h2>
+  <ul class="legend" aria-label="Legend, v1.4.0">
+    <li><span class="sw" style="background:var(--v13)"></span><span>v1.3.0</span></li>
+    <li><span class="sw" style="background:var(--fast)"></span><span><b>v1.4.0 default</b> (<code>TUNING=v1.1</code>, <code>accept_soft</code> 0.35)</span></li>
+    <li><span class="sw" style="background:var(--soft20)"></span><span>Rejected candidate (<code>accept_soft</code> 2.0)</span></li>
+  </ul>
+  <svg id="svg0" viewBox="0 0 1100 420" role="img" aria-label="Four panels. tool-eval-bench score out of 100: v1.3.0 86, v1.4.0 86. tool-eval-bench hard mode out of 70: 55 and 55. A 60-step chained calculation, correct answers out of 5: v1.3.0 5, v1.4.0 5, rejected accept_soft 2.0 candidate 5. A 300-item list, runs that fell into repetition out of 5: v1.3.0 1, v1.4.0 2, both in the reasoning only; rejected candidate 4, two of them in the visible answer."></svg>
+  <p class="foot">Same Spark, same session, 2026-11-30 (<code>bench/quality-20261130</code>). tool-eval-bench v3.1, hard mode included, thinking off, seed 42, one run each. List and chain tests: 5 runs each, sent like an agent client (no temperature field, so 1.0; thinking on, effort medium). With <code>accept_soft</code> 2.0 the list looped in the visible answer in 2 of 5 runs, so v1.4.0 keeps 0.35. Higher is better except the last panel.</p>
+
+  <div class="section">
+  <h2>v1.1.0 against v1.0.0</h2>
   <ul class="legend" aria-label="Legend, v1.1.0">
     <li><span class="sw" style="background:var(--v10)"></span><span>v1.0.0</span></li>
     <li><span class="sw" style="background:var(--fast)"></span><span><b>v1.1.0 default</b> (<code>TUNING=v1.1</code>)</span></li>
@@ -86,6 +98,7 @@
   </ul>
   <svg id="svg1" viewBox="0 0 1100 420" role="img" aria-label="Four panels. tool-eval-bench score out of 100: v1.0.0 89, v1.1.0 default 89, v1.1.0 exact 93. tool-eval-bench hard mode out of 70: 62, 59, 65. GSM8K, MBPP, tool calls and AIME, 80 questions in total: 77, 78, 77. Agent-session replays that fell into a repetition loop, out of 30: 2, 0, 0."></svg>
   <p class="foot">Same Spark, same scripts, 2026-11-24 (<code>bench/ab-20261124</code>). tool-eval-bench 3.1.1, seed 42, temperature 0. Suites: GSM8K, MBPP, tool calls and AIME, 20 questions each. Replays: one frozen DeepSeek Harness session run 30 times at temperature 1.0 (v1.0.0 and exact on 2026-11-23); the default's one run that the repetition guard ended early is not counted as a loop. Higher is better except the last panel.</p>
+  </div>
 
   <div class="section">
   <h2>Stock <code>fast</code>, measured by others</h2>
@@ -104,6 +117,20 @@
   </details>
 </div>
 <script>
+const V14 = [
+  { title: 'tool-eval-bench', note: 'tool-use benchmark, score / 100', max: 100, ticks: [0, 25, 50, 75, 100], dec: 0,
+    bars: [{ k: 'v13', label: 'v1.3.0', v: 86 }, { k: 'fast', label: 'v1.4.0', v: 86, hero: true }],
+    delta: 'Same', dnote: '179 vs 178 of 208 points' },
+  { title: 'tool-eval-bench hard mode', note: 'hardest cases passed, of 70', max: 70, ticks: [0, 35, 70], dec: 0,
+    bars: [{ k: 'v13', label: 'v1.3.0', v: 55 }, { k: 'fast', label: 'v1.4.0', v: 55, hero: true }],
+    delta: 'Same', dnote: '55 of 70 each' },
+  { title: '60-step chained calculation', note: 'correct final answers, of 5', max: 5, ticks: [0, 5], dec: 0,
+    bars: [{ k: 'v13', label: 'v1.3.0', v: 5 }, { k: 'fast', label: 'v1.4.0', v: 5, hero: true }, { k: 'soft20', label: '2.0', v: 5 }],
+    delta: 'Same', dnote: '5 of 5 for all three' },
+  { title: '300-item list that looped', note: 'out of 5 · lower is better', waffle: 5,
+    bars: [{ k: 'v13', label: 'v1.3.0', v: 1 }, { k: 'fast', label: 'v1.4.0', v: 2 }, { k: 'soft20', label: '2.0', v: 4 }],
+    delta: '1 / 2 / 4', dnote: 'answer loops: 0 / 0 / 2' },
+];
 const V11 = [
   { title: 'tool-eval-bench', note: 'tool-use benchmark, score / 100', max: 100, ticks: [0, 25, 50, 75, 100], dec: 0,
     bars: [{ k: 'v10', label: 'v1.0.0', v: 89 }, { k: 'fast', label: 'default', v: 89, hero: true }, { k: 'exact11', label: 'exact', v: 93 }],
@@ -178,11 +205,14 @@ function render(svg, panels) {
     el('text', { x: x0 + d.getComputedTextLength() + 8, y: base + 52, class: 'dnote' }, p.dnote);
   });
 }
+render(document.getElementById('svg0'), V14);
 render(document.getElementById('svg1'), V11);
 render(document.getElementById('svg2'), STOCK);
 
 const fmt = (p, b) => p.waffle ? `${b.v} of ${p.waffle}` : b.v + (p.unit || '');
 document.getElementById('tbl').innerHTML =
+  '<tr><th>v1.4.0 (2026-11-30)</th><th>v1.3.0</th><th>v1.4.0 default</th><th>accept_soft 2.0</th></tr>' +
+  V14.map(p => `<tr><td>${p.title}</td>${p.bars.map(b => `<td class="n">${fmt(p, b)}</td>`).join('')}</tr>`).join('') +
   '<tr><th>Benchmark</th><th>v1.0.0</th><th>v1.1.0 default</th><th>v1.1.0 exact</th></tr>' +
   V11.map(p => `<tr><td>${p.title}</td>${p.bars.map(b => `<td class="n">${fmt(p, b)}</td>`).join('')}</tr>`).join('') +
   '<tr><th>Stock fast (others)</th><th>Hibana fast</th><th>Compared with</th><th>Their score</th></tr>' +
